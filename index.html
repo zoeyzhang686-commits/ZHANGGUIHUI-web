@@ -1,0 +1,1062 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guihui Zhang | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f2f1;
+      --surface: rgba(255, 255, 255, 0.72);
+      --surface-strong: rgba(255, 255, 255, 0.9);
+      --text: #35343e;
+      --muted: #6e6b77;
+      --muted-2: #8f8b97;
+      --line: rgba(120, 119, 133, 0.14);
+      --line-strong: rgba(222, 183, 184, 0.42);
+      --accent: #deb7b8;
+      --accent-strong: #b9a0ab;
+      --accent-soft: #f2d5d4;
+      --accent-deep: #787785;
+      --shadow: 0 28px 72px rgba(120, 119, 133, 0.12);
+      --radius-xl: 28px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --container: min(1160px, calc(100% - 32px));
+      --transition: 240ms cubic-bezier(.2, .8, .2, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 12%, rgba(222, 183, 184, 0.62), transparent 22%),
+        radial-gradient(circle at 88% 14%, rgba(242, 213, 212, 0.9), transparent 24%),
+        radial-gradient(circle at 78% 72%, rgba(253, 235, 235, 0.96), transparent 20%),
+        radial-gradient(circle at 24% 68%, rgba(120, 119, 133, 0.12), transparent 18%),
+        linear-gradient(160deg, #f6f2f1 0%, #fdebeb 36%, #f2d5d4 64%, #f6f2f1 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(120, 119, 133, 0.038) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(120, 119, 133, 0.038) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 90%);
+      z-index: -1;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(255,255,255,0.72) 0 1px, transparent 2px),
+        radial-gradient(circle at 76% 22%, rgba(255,255,255,0.68) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 62% 58%, rgba(255,255,255,0.6) 0 1px, transparent 2px),
+        radial-gradient(circle at 16% 76%, rgba(255,255,255,0.54) 0 1.5px, transparent 2.5px),
+        radial-gradient(circle at 90% 70%, rgba(255,255,255,0.5) 0 1px, transparent 2px);
+      opacity: 0.7;
+      z-index: -1;
+      animation: skyPulse 18s ease-in-out infinite;
+    }
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .butterfly,
+    .pegasus,
+    .planet,
+    .starburst {
+      position: absolute;
+      pointer-events: none;
+      animation: twinkle 7s ease-in-out infinite;
+    }
+    .butterfly {
+      width: 110px;
+      height: 90px;
+      opacity: 0.34;
+      filter: drop-shadow(0 0 18px rgba(255,255,255,0.2));
+    }
+    .butterfly::before,
+    .butterfly::after {
+      content: "";
+      position: absolute;
+      top: 16px;
+      width: 42px;
+      height: 56px;
+      border: 1.8px solid rgba(255,255,255,0.66);
+      border-radius: 70% 30% 60% 40%;
+      box-shadow: inset 0 0 16px rgba(255,255,255,0.08);
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.16), transparent 60%);
+    }
+    .butterfly::before {
+      left: 18px;
+      transform: rotate(-22deg);
+    }
+    .butterfly::after {
+      right: 18px;
+      transform: scaleX(-1) rotate(-22deg);
+    }
+    .butterfly .body {
+      position: absolute;
+      left: 50%;
+      top: 24px;
+      width: 3px;
+      height: 42px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.2));
+      transform: translateX(-50%);
+      border-radius: 999px;
+    }
+    .butterfly.one { top: 10%; left: 12%; animation-delay: -1s; }
+    .butterfly.two { top: 72%; right: 12%; transform: scale(0.8); animation-delay: -3.8s; }
+    .pegasus {
+      width: 180px;
+      height: 140px;
+      opacity: 0.24;
+      filter: drop-shadow(0 0 16px rgba(255,255,255,0.12));
+    }
+    .pegasus svg {
+      width: 100%;
+      height: 100%;
+      stroke: rgba(255,255,255,0.5);
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .pegasus.one { top: 14%; right: 8%; animation-delay: -2.4s; }
+    .planet {
+      border-radius: 50%;
+      opacity: 0.5;
+      filter: drop-shadow(0 0 24px rgba(255,255,255,0.12));
+    }
+    .planet::before,
+    .planet::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+    .planet::after {
+      width: 140%;
+      height: 40%;
+      border: 1.5px solid rgba(255,255,255,0.42);
+      transform: translate(-50%, -50%) rotate(-18deg);
+    }
+    .planet.one {
+      width: 84px;
+      height: 84px;
+      left: 74%;
+      top: 58%;
+      background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.78), rgba(204, 197, 255, 0.72) 38%, rgba(138, 145, 214, 0.86) 64%, rgba(120, 119, 133, 0.28) 100%);
+      animation-delay: -1.6s;
+    }
+    .planet.two {
+      width: 62px;
+      height: 62px;
+      left: 18%;
+      top: 60%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.76), rgba(255, 214, 226, 0.78) 42%, rgba(222, 183, 184, 0.82) 66%, rgba(120, 119, 133, 0.2) 100%);
+      animation-delay: -4.2s;
+    }
+    .starburst {
+      width: 52px;
+      height: 52px;
+      opacity: 0.55;
+    }
+    .starburst::before,
+    .starburst::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 2px;
+      height: 52px;
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,0.88), transparent);
+      transform: translate(-50%, -50%);
+      border-radius: 999px;
+    }
+    .starburst::after {
+      width: 52px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.88), transparent);
+    }
+    .starburst.one { top: 18%; left: 60%; animation-delay: -1s; }
+    .starburst.two { top: 68%; left: 8%; transform: scale(0.78); animation-delay: -3.2s; }
+    .starburst.three { top: 78%; right: 20%; transform: scale(0.88); animation-delay: -4.6s; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.28; filter: brightness(0.96); }
+      50% { opacity: 0.78; filter: brightness(1.12); }
+    }
+    @keyframes skyPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.8; }
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; }
+    .container { width: var(--container); margin: 0 auto; }
+    .glass {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow);
+    }
+    .section { padding: 96px 0; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
+      border-radius: 999px; background: rgba(201, 158, 182, 0.12);
+      border: 1px solid rgba(201, 158, 182, 0.24); color: var(--accent-deep);
+      font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .section-head { text-align: center; margin-bottom: 48px; }
+    .section-head h2 {
+      margin: 18px 0 14px; font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(30px, 4vw, 48px); line-height: 1.06; letter-spacing: -0.04em;
+    }
+    .section-head p { margin: 0 auto; max-width: 760px; color: var(--muted); line-height: 1.8; font-size: 17px; }
+    .section-head p:empty { display: none; }
+    .topbar {
+      position: sticky; top: 0; z-index: 50; background: rgba(246, 242, 241, 0.78);
+      backdrop-filter: blur(18px); border-bottom: 1px solid rgba(120, 119, 133, 0.08);
+    }
+    .nav-shell { height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand-mark {
+      width: 48px; height: 48px; border-radius: 16px; display: grid; place-items: center;
+      font-family: "Space Grotesk", sans-serif; font-size: 18px; font-weight: 700; color: #fff;
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+      box-shadow: 0 16px 32px rgba(181, 126, 156, 0.18);
+    }
+    .brand-copy strong { display: block; font-size: 15px; color: var(--text); }
+    .brand-copy span { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .nav-link {
+      padding: 12px 16px; border-radius: 14px; color: var(--muted);
+      font-size: 14px; font-weight: 700; transition: color var(--transition), background var(--transition);
+    }
+    .nav-link:hover, .nav-link.active { color: var(--text); background: rgba(201, 158, 182, 0.12); }
+    .lang-btn, .menu-btn, .primary-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border-radius: 14px; cursor: pointer; transition: transform var(--transition), background var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
+    }
+    .lang-btn, .menu-btn {
+      min-height: 44px; padding: 0 16px; border: 1px solid rgba(110, 98, 110, 0.1);
+      background: rgba(255, 255, 255, 0.62); color: var(--muted);
+    }
+    .lang-btn:hover, .menu-btn:hover, .primary-btn:hover { transform: translateY(-2px); }
+    .lang-btn:hover, .menu-btn:hover {
+      color: var(--accent-deep); border-color: rgba(201, 158, 182, 0.3); background: rgba(255, 255, 255, 0.92);
+    }
+    .primary-btn {
+      min-height: 54px; padding: 0 22px; border: 1px solid rgba(181, 126, 156, 0.12);
+      color: #fff; background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+      box-shadow: 0 18px 38px rgba(181, 126, 156, 0.2);
+    }
+    .menu-btn { display: none; width: 44px; padding: 0; }
+    .mobile-menu { display: none; padding-bottom: 16px; }
+    .mobile-menu.open { display: block; }
+    .mobile-menu .nav-link { display: block; margin-top: 8px; }
+    .hero { padding: 84px 0 88px; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 26px; align-items: stretch; }
+    .hero-copy, .hero-summary, .timeline-card, .case-card, .skill-box, .soft-box, .contact-box {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-copy::before, .hero-summary::before, .timeline-card::before, .case-card::before, .skill-box::before, .soft-box::before, .contact-box::before {
+      content: "";
+      position: absolute;
+      inset: auto -10% -18% auto;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(253, 235, 235, 0.8), transparent 68%);
+      pointer-events: none;
+    }
+    .hero-copy {
+      border-radius: 32px;
+      padding: 44px 40px 36px;
+      text-align: left;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(242, 213, 212, 0.72), transparent 22%),
+        radial-gradient(circle at 88% 16%, rgba(222, 183, 184, 0.42), transparent 24%),
+        rgba(255,255,255,0.72);
+      box-shadow: 0 24px 70px rgba(120, 119, 133, 0.1);
+    }
+    .hero-copy h1 {
+      margin: 8px 0 18px; font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(38px, 6vw, 72px); line-height: 0.98; letter-spacing: -0.05em;
+    }
+    .hero-copy h1 span {
+      display: block; background: linear-gradient(90deg, var(--accent-deep), var(--accent-strong), var(--accent));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-role { margin: 0 0 18px; font-size: clamp(18px, 2.4vw, 28px); line-height: 1.4; color: var(--accent-deep); font-weight: 700; }
+    .hero-copy p { margin: 0; color: var(--muted); line-height: 1.9; font-size: 17px; max-width: 720px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; justify-content: flex-start; }
+    .hero-stats { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 28px; }
+    .stat-card, .summary-panel, .data-card, .bullet-panel, .contact-item, .case-card, .skill-list-simple li, .soft-list-simple li {
+      border-radius: 18px; background: rgba(255, 255, 255, 0.74); border: 1px solid rgba(110, 98, 110, 0.08);
+    }
+    .stat-card { padding: 20px 18px; text-align: left; }
+    .stat-card strong, .data-card strong {
+      display: block; font-family: "Space Grotesk", sans-serif; color: var(--accent-deep); line-height: 1;
+    }
+    .stat-card strong { font-size: 32px; margin-bottom: 8px; }
+    .stat-card span { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .summary-grid, .data-cards { display: grid; gap: 16px; }
+    .summary-grid { grid-template-columns: 1fr; height: 100%; }
+    .summary-panel { padding: 26px 24px; min-height: 0; }
+    .summary-panel h3 { margin: 0 0 10px; font-size: 20px; }
+    .summary-panel p { margin: 0; color: var(--muted); line-height: 1.85; font-size: 15px; }
+    .summary-panel.glass { box-shadow: 0 18px 42px rgba(120, 119, 133, 0.08); }
+    .timeline { display: grid; gap: 22px; }
+    .timeline-item { position: relative; padding-left: 26px; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: 6px; top: 0; bottom: -22px; width: 2px;
+      background: linear-gradient(to bottom, rgba(181, 126, 156, 0.55), rgba(181, 126, 156, 0.08));
+    }
+    .timeline-item:last-child::before { bottom: 30px; }
+    .timeline-item::after {
+      content: ""; position: absolute; left: 0; top: 22px; width: 14px; height: 14px;
+      border-radius: 50%; background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+      box-shadow: 0 0 0 6px rgba(201, 158, 182, 0.18);
+    }
+    .timeline-card { border-radius: var(--radius-lg); overflow: hidden; }
+    .timeline-head, .timeline-body, .contact-box { padding: 28px; }
+    .timeline-head {
+      border-bottom: 1px solid rgba(110, 98, 110, 0.08);
+      background: linear-gradient(135deg, rgba(201, 158, 182, 0.16), rgba(255, 255, 255, 0.38));
+    }
+    .timeline-meta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; color: var(--muted); font-size: 14px; font-weight: 600; }
+    .timeline-meta span {
+      display: inline-flex; padding: 10px 14px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(110, 98, 110, 0.08);
+    }
+    .timeline-head h3 { margin: 0 0 8px; font-size: 28px; line-height: 1.2; }
+    .timeline-role { color: var(--accent-deep); font-size: 18px; font-weight: 700; margin-bottom: 14px; }
+    .timeline-body p { margin: 0; color: var(--muted); line-height: 1.85; }
+    .timeline-columns { display: grid; gap: 18px; grid-template-columns: 1fr; margin-top: 24px; }
+    .data-card { padding: 18px; }
+    .data-card strong { font-size: 30px; margin-bottom: 6px; }
+    .data-card h4, .bullet-panel h4 { margin: 0 0 6px; font-size: 16px; }
+    .data-card p { margin: 0; font-size: 14px; line-height: 1.7; }
+    .bullet-panel { padding: 20px 22px; }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .narrative-panel {
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(120, 119, 133, 0.08);
+    }
+    .narrative-panel h4 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+    .narrative-panel p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 15px;
+    }
+    .scope-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .scope-card {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(120, 119, 133, 0.1);
+    }
+    .scope-card label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .scope-card strong {
+      display: block;
+      color: var(--accent-deep);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .method-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .method-chips span {
+      display: inline-flex;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(242, 213, 212, 0.58);
+      border: 1px solid rgba(120, 119, 133, 0.08);
+      color: var(--accent-deep);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .bullet-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .bullet-list li { display: flex; align-items: flex-start; gap: 10px; color: var(--muted); line-height: 1.75; font-size: 15px; }
+    .bullet-list li::before {
+      content: ""; width: 9px; height: 9px; margin-top: 8px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent)); flex: 0 0 9px;
+    }
+    .cases-grid {
+      display: grid;
+      gap: 22px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+    }
+    .skills-layout { display: grid; gap: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .case-card, .skill-box, .soft-box { padding: 22px; border-radius: 22px; }
+    .case-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .case-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--line-strong);
+      box-shadow: 0 24px 48px rgba(120, 96, 109, 0.14);
+    }
+    .case-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(255,255,255,0.1), transparent 40%);
+      pointer-events: none;
+    }
+    .case-cover {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at top left, rgba(253, 235, 235, 0.95), transparent 32%), radial-gradient(circle at 90% 18%, rgba(242, 213, 212, 0.9), transparent 30%), linear-gradient(135deg, #787785 0%, #deb7b8 38%, #f2d5d4 70%, #fdebeb 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+    .case-cover img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+    }
+    .case-cover::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(180deg, rgba(32, 30, 36, 0.08) 0%, rgba(32, 30, 36, 0.34) 100%);
+    }
+    .case-cover.theme-printer { background: linear-gradient(180deg, rgba(20,20,24,0.22), rgba(20,20,24,0.02)), linear-gradient(135deg, #8e8992 0%, #d8b6b4 46%, #f6f2f1 100%); }
+    .case-cover.theme-keyboard { background: linear-gradient(180deg, rgba(45,45,52,0.22), rgba(45,45,52,0.02)), linear-gradient(135deg, #797987 0%, #d3c8cb 46%, #f6f2f1 100%); }
+    .case-cover.theme-bottle { background: linear-gradient(180deg, rgba(123,102,122,0.18), rgba(123,102,122,0.04)), linear-gradient(135deg, #c6b8c9 0%, #f2d5d4 54%, #fdebeb 100%); }
+    .case-cover.theme-netherlands { background: linear-gradient(180deg, rgba(84,87,92,0.18), rgba(84,87,92,0.05)), linear-gradient(135deg, #787785 0%, #d6b1b4 40%, #f6f2f1 100%); }
+    .case-cover.theme-chair { background: linear-gradient(180deg, rgba(120,109,102,0.16), rgba(120,109,102,0.03)), linear-gradient(135deg, #b7afb0 0%, #f2d5d4 55%, #f6f2f1 100%); }
+    .case-cover.theme-beanbag { background: linear-gradient(180deg, rgba(163,142,132,0.18), rgba(163,142,132,0.03)), linear-gradient(135deg, #b9adb1 0%, #e8cbc9 48%, #f6f2f1 100%); }
+    .case-cover::after {
+      content: ""; position: absolute; right: -24px; bottom: -24px; width: 140px; height: 140px; border-radius: 50%;
+      background: rgba(246, 242, 241, 0.5); filter: blur(8px);
+    }
+    .case-type {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(242, 213, 212, 0.54);
+      color: var(--accent-deep);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .case-visual {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 20px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.6);
+      border: 1px solid rgba(120, 119, 133, 0.08);
+    }
+    .case-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      flex: 1;
+    }
+    .case-top { display: flex; justify-content: flex-start; gap: 14px; align-items: center; margin-bottom: 14px; }
+    .case-platform, .pill {
+      display: inline-flex; padding: 8px 12px; border-radius: 999px; background: rgba(201, 158, 182, 0.12);
+      border: 1px solid rgba(201, 158, 182, 0.22); color: var(--accent-deep); font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .case-card h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.35; letter-spacing: -0.02em; }
+    .case-card p { margin: 0 0 16px; color: var(--muted); line-height: 1.78; font-size: 15px; }
+    .case-link { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-deep); font-size: 14px; font-weight: 800; }
+    .case-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 0 0 16px;
+    }
+    .case-metric {
+      padding: 16px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(120, 119, 133, 0.08);
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+    .case-metric label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .case-metric strong {
+      display: block;
+      color: var(--accent-deep);
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 20px;
+      line-height: 1;
+    }
+    .nav-link, .primary-btn, .lang-btn, .menu-btn, .case-card, .summary-panel, .data-card, .scope-card, .contact-item {
+      will-change: transform;
+    }
+    .timeline-card, .case-card, .skill-box, .soft-box, .contact-box {
+      box-shadow: 0 20px 56px rgba(120, 119, 133, 0.08);
+    }
+    .timeline-card:hover, .skill-box:hover, .soft-box:hover, .contact-box:hover {
+      transform: translateY(-3px);
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      box-shadow: 0 26px 64px rgba(120, 119, 133, 0.12);
+      border-color: var(--line-strong);
+    }
+    .skill-box h3, .soft-box h3 { margin: 0 0 16px; font-size: 22px; }
+    .skill-list-simple, .soft-list-simple { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+    .skill-list-simple li, .soft-list-simple li { display: flex; gap: 14px; align-items: flex-start; padding: 16px; }
+    .skill-icon, .soft-icon {
+      width: 42px; height: 42px; flex: 0 0 42px; border-radius: 14px; display: grid; place-items: center;
+      background: rgba(201, 158, 182, 0.12); color: var(--accent-deep); font-size: 18px; font-weight: 800;
+    }
+    .skill-list-simple strong, .soft-list-simple strong { display: block; margin-bottom: 4px; font-size: 16px; }
+    .skill-list-simple span, .soft-list-simple span { display: block; color: var(--muted); line-height: 1.75; font-size: 14px; }
+    .contact-grid { display: grid; gap: 22px; grid-template-columns: 1fr; }
+    .contact-box h3 { margin: 0 0 14px; font-size: 30px; }
+    .contact-box p { margin: 0; color: var(--muted); line-height: 1.85; }
+    .contact-list-grid, .form-grid { display: grid; gap: 16px; margin-top: 24px; }
+    .contact-item { display: flex; align-items: center; gap: 14px; padding: 18px; }
+    .contact-hero { padding: 22px; }
+    .contact-split { display: grid; gap: 22px; grid-template-columns: 1.15fr 0.85fr; align-items: start; }
+    .contact-hero h3 { font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -0.02em; }
+    .contact-hero p { max-width: 56ch; font-size: 15px; }
+    .contact-hero .contact-list-grid { margin-top: 0; }
+    .contact-hero .contact-item { padding: 16px; }
+    @media (max-width: 900px) { .contact-split { grid-template-columns: 1fr; } .contact-hero p { max-width: none; } }
+    .contact-icon {
+      width: 48px; height: 48px; flex: 0 0 48px; border-radius: 16px; display: grid; place-items: center;
+      background: rgba(201, 158, 182, 0.12); color: var(--accent-deep); font-size: 18px; font-weight: 800;
+    }
+    .contact-item label { display: block; color: var(--muted); font-size: 13px; margin-bottom: 4px; }
+    .contact-item strong, .contact-item a { font-size: 16px; font-weight: 800; }
+    .field label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 700; color: var(--text); }
+    .field input, .field textarea {
+      width: 100%; border: 1px solid rgba(110, 98, 110, 0.12); border-radius: 16px;
+      background: rgba(255, 255, 255, 0.8); color: var(--text); padding: 14px 16px; outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+    .field input::placeholder, .field textarea::placeholder { color: var(--muted-2); }
+    .field input:focus, .field textarea:focus {
+      border-color: rgba(181, 126, 156, 0.34); box-shadow: 0 0 0 4px rgba(201, 158, 182, 0.12); background: rgba(255, 255, 255, 0.98);
+    }
+    .note { margin-top: 14px; color: var(--muted-2); font-size: 12px; text-align: center; }
+    .footer { padding: 34px 0 42px; border-top: 1px solid rgba(120, 119, 133, 0.08); text-align: center; }
+    .footer p { margin: 6px 0; color: var(--muted); font-size: 14px; }
+    .footer-block {
+      border-radius: 24px; padding: 28px; background: linear-gradient(135deg, rgba(222, 183, 184, 0.22), rgba(253, 235, 235, 0.85));
+      border: 1px solid rgba(120, 119, 133, 0.12); box-shadow: 0 24px 50px rgba(120, 119, 133, 0.08);
+    }
+    .footer-block h3 {
+      margin: 0 0 14px;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+    .footer-quote { display: inline-block; text-align: left; }
+    .footer-quote .q {
+      display: block;
+      background: linear-gradient(135deg, rgba(120, 119, 133, 0.92), rgba(181, 126, 156, 0.92) 55%, rgba(120, 119, 133, 0.92));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 14px 30px rgba(120, 119, 133, 0.14);
+    }
+    .footer-quote .q1 { transform: translateX(-18px); }
+    .footer-quote .q2 { transform: translateX(6px); }
+    .footer-quote .q3 { transform: translateX(18px); }
+    @media (max-width: 560px) {
+      .footer-quote { text-align: center; }
+      .footer-quote .q1, .footer-quote .q2, .footer-quote .q3 { transform: none; }
+    }
+    .footer-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+    .footer-chip {
+      display: inline-flex; padding: 10px 14px; border-radius: 999px; background: rgba(255,255,255,0.7); border: 1px solid rgba(120, 119, 133, 0.12);
+      color: var(--accent-deep); font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 1080px) { .hero-grid, .timeline-columns, .contact-grid, .skills-layout, .scope-grid, .results-grid, .case-metrics, .cases-grid, .summary-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .menu-btn { display: inline-flex; }
+      .hero-stats { grid-template-columns: 1fr; }
+      .case-visual { aspect-ratio: 9 / 16; }
+    }
+    @media (max-width: 640px) {
+      .container { width: min(100% - 20px, 100%); }
+      .hero-copy, .timeline-head, .timeline-body, .contact-box { padding-left: 20px; padding-right: 20px; }
+      .hero-actions { flex-direction: column; }
+      .primary-btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-layer" aria-hidden="true">
+    <span class="butterfly one"><span class="body"></span></span>
+    <span class="butterfly two"><span class="body"></span></span>
+    <span class="pegasus one">
+      <svg viewBox="0 0 180 140" aria-hidden="true">
+        <path d="M24 98c12-16 20-31 31-38 8-5 18-8 26-8 10 0 19 4 26 11 7 7 11 13 17 14 7 1 14-4 20-10l11-10" />
+        <path d="M53 84c-6 11-11 23-16 34" />
+        <path d="M92 86c-4 14-5 24-5 40" />
+        <path d="M124 83c7 15 11 25 20 39" />
+        <path d="M77 47c-12-11-18-25-20-36 12 4 24 12 32 24" />
+        <path d="M92 44c7-15 16-26 27-33-1 13-6 24-15 35" />
+        <path d="M100 50c8-2 18-8 28-18 8-8 15-17 19-24-13 5-24 12-33 21" />
+        <path d="M53 58c-10-1-16-8-18-16 8 1 15 4 21 10" />
+        <path d="M115 64c11 9 21 19 35 23 8 2 15 1 22-2-8 9-17 14-27 14-12 0-23-5-32-12" />
+        <path d="M52 56c4-11 14-20 30-26 4-10 11-19 24-28-1 11-4 19-10 26 8 0 16 3 23 8" />
+      </svg>
+    </span>
+    <span class="planet one"></span>
+    <span class="planet two"></span>
+    <span class="starburst one"></span>
+    <span class="starburst two"></span>
+    <span class="starburst three"></span>
+  </div>
+  <header class="topbar">
+    <div class="container nav-shell">
+      <a class="brand" href="#home">
+        <span class="brand-mark">ZG</span>
+          <span class="brand-copy">
+            <strong id="brandTitle"></strong>
+          </span>
+        </a>
+      <nav class="nav-links" id="desktopNav"></nav>
+      <div style="display:flex;gap:10px;">
+        <button class="lang-btn" id="langToggle" type="button"></button>
+        <button class="menu-btn" id="menuToggle" type="button">☰</button>
+      </div>
+    </div>
+    <div class="container mobile-menu" id="mobileNav"></div>
+  </header>
+  <main id="app"></main>
+  <footer class="footer"><div class="container" id="footerContent"></div></footer>
+  <script>
+    // Use a relative URL so it works after deploying to Vercel (or any web host).
+    // Put your PDF at: /assets/resume.pdf
+    const resumeUrl = "./assets/resume.pdf";
+    const content = {
+      en: {
+        brandTitle: "Guihui Zhang", brandSubtitle: "Content Creative Planning + KOL Operations", langButton: "中文",
+        nav: { home: "Home", education: "Education", experience: "Experience", cases: "Bestselling Cases", skills: "Skills", contact: "Contact" },
+        home: {
+          eyebrow: "", title1: "Guihui", title2: "Zhang", role: "Overseas Growth Operations",
+          description: "Focused on content ideation, creator collaboration, and campaign execution for multiple categories including home, electronics, and office products. Strong in balancing creative output with KOL coordination, campaign follow-up, and conversion-oriented optimization.",
+          stats: [{ value: "Cross-Market", label: "US, Netherlands, Belgium" }, { value: "Multi-Channel", label: "Google, Facebook, TikTok, Instagram, YouTube" }, { value: "Multi-category", label: "Home, electronics, office, etc." }],
+          strengthsTitle: "What I Bring",
+          strengths: [
+            { title: "Creative Planning", text: "Builds short-form content ideas around product usage, user pain points, and platform-native hooks." },
+            { title: "KOL Coordination", text: "Handles creator sourcing, communication, brief alignment, feedback, delivery follow-up, and result review." },
+            { title: "Data Review", text: "Supports content decisions with A/B testing logic, performance comparison, and practical optimization cycles." }
+          ],
+          download: "Download Full Resume"
+        },
+        education: {
+          eyebrow: "Education", title: "Education", subtitle: "",
+          items: [
+            { period: "2021.09 - 2023.06", location: "Beijing, China", school: "Communication University of China", degree: "Master's Degree - Journalism and Communication", description: "Focused on new media research, audiovisual storytelling, and communication theory.", bullets: ["Studied frontier topics in communication and media development", "Participated in communication-related public welfare projects", "Built strong writing, research, and content expression ability"] },
+            { period: "2016.09 - 2020.06", location: "Wuhan, China", school: "Zhongnan University of Economics and Law", degree: "Bachelor's Degree - Business English", description: "Developed business communication, cross-cultural understanding, and language execution skills.", bullets: ["Completed coursework in international trade, marketing, and business communication", "Strengthened bilingual communication and structured writing ability", "Built a strong foundation for international content and KOL work"] }
+          ]
+        },
+        experience: {
+          eyebrow: "Experience", title: "Experience", subtitle: "", cardsTitle: "Key Results", summaryTitle: "Execution Summary",
+          items: [{
+            period: "2023.07 - 2025.07", location: "China", company: "TEMU", role: "Content Creative Planning + KOL Operations",
+            description: "",
+            summary: "Worked across the US and Netherlands market growth programs with a dual focus on content creative planning and KOL operations, covering Google, Facebook, TikTok, Instagram, and YouTube.",
+            scope: [
+              { label: "Markets", value: "US, Netherlands, Belgium" },
+              { label: "Channels", value: "Google, Facebook, TikTok, Instagram, YouTube" },
+              { label: "Categories", value: "Home, electronics, office" }
+            ],
+            metrics: [
+              { value: "50% / 65%→87%", title: "UGC Workflow Optimization", text: "Improved overall UGC production efficiency by about 50% while raising material approval rate from 65% to 87%." },
+              { value: "60%+ / 29%", title: "Facebook Image A/B Testing", text: "Lifted test-group click-through rate by 60%+ and conversion rate by about 29% through Facebook image A/B testing." },
+              { value: "12% / 15%", title: "Tiered Creator Management", text: "Reduced collaboration cost by 12% and shortened cooperation cycle by 15% through creator segmentation and layered management." },
+              { value: "110%+ / 70%+", title: "Real-person + Explainers", text: "Raised video click-through rate by 110%+ and completion rate by 70%+ with real-person cutout plus product or campaign explanation format." }
+            ],
+            methods: ["UGC Workflow Optimization", "A/B Testing", "Tiered Creator Management", "Real-person + Explainers"]
+          }]
+        },
+        cases: {
+          eyebrow: "Bestselling Cases", title: "Bestselling Cases", subtitle: "", open: "Open Case", note: "Metrics are recorded from the supplied screenshots.", labels: { likes: "Likes", comments: "Comments", saves: "Saves", date: "Date" },
+          items: [
+            { platform: "TikTok", theme: "theme-printer", type: "Selling-point Hook", title: "Wireless Portable Printer", text: "Uses multiple usage scenes and creator voiceover to reinforce product selling points and trigger stronger purchase intent.", coverPath: "./assets/covers/打印机.png", metrics: [{ label: "Likes", value: "283.8K" }, { label: "Comments", value: "2,399" }, { label: "Saves", value: "51.8K" }], url: "https://www.tiktok.com/@temu_trendyfinds/video/7362762563538390318?is_from_webapp=1&sender_device=pc" },
+            { platform: "TikTok", theme: "theme-keyboard", type: "Visual Hook", title: "Compact Folding Keyboard", text: "Uses beat-cut editing and multi-use demonstration to highlight foldable versatility and differentiated value.", coverPath: "./assets/covers/折叠键盘.png", metrics: [{ label: "Likes", value: "297.9K" }, { label: "Comments", value: "1,818" }, { label: "Saves", value: "49.9K" }], url: "https://www.tiktok.com/@temu_trendyfinds/video/7372175654302780718?is_from_webapp=1&sender_device=pc" },
+            { platform: "TikTok", theme: "theme-bottle", type: "Price Hook", title: "Sanrio Water Bottle 0-Dollar Event", text: "Uses meme-style elements plus a zero-dollar offer to increase fun, attraction, and attention capture.", coverPath: "./assets/covers/水杯.png", metrics: [{ label: "Likes", value: "365.9K" }, { label: "Comments", value: "3,327" }, { label: "Saves", value: "38.9K" }], url: "https://www.tiktok.com/@temu_trendyfinds/video/7337523800109616426?is_from_webapp=1&sender_device=pc" },
+            { platform: "TikTok", theme: "theme-netherlands", type: "KOL Green-screen", title: "Creator-explained 0-Dollar Event", text: "Uses creator cutout plus campaign explanation to improve trust and make the offer clearer to users.", coverPath: "./assets/covers/真人讲解.png", metrics: [{ label: "Likes", value: "2,648" }, { label: "Comments", value: "164" }, { label: "Saves", value: "658" }], url: "https://www.tiktok.com/@venorarebolledo/video/7566614091951901984?is_from_webapp=1&sender_device=pc" },
+            { platform: "Instagram", theme: "theme-chair", type: "Lifestyle Reel", title: "Ergonomic Chair Scene", text: "Frames key selling points through a relaxed at-home scene to spark purchase intent.", coverPath: "./assets/covers/人体工学椅子.png", metrics: [{ label: "Likes", value: "2.2万" }, { label: "Comments", value: "208" }, { label: "Date", value: "2024-05-28" }], url: "https://www.instagram.com/reel/C7e50cFtIQ7/?utm_source=ig_web_copy_link" },
+            { platform: "Instagram", theme: "theme-beanbag", type: "Styled Product Reel", title: "Bean Bag Chair Visual", text: "Hooks attention with a freeze-frame entrance and highlights material details to build a cozy home vibe.", coverPath: "./assets/covers/大豆椅.png", metrics: [{ label: "Likes", value: "1,935" }, { label: "Comments", value: "15" }, { label: "Date", value: "2024-06-27" }], url: "https://www.instagram.com/reel/C8uuc9eKuZX/?utm_source=ig_web_copy_link" }
+          ]
+        },
+        skills: {
+          eyebrow: "Skills", title: "Skills", subtitle: "", mainTitle: "Professional Skills", softTitle: "Soft Skills",
+          main: [
+            { icon: "01", title: "Content Planning", text: "Turns category goals and product highlights into usable short-form content directions." },
+            { icon: "02", title: "End-to-End KOL Management", text: "Covers creator sourcing, communication, briefing, negotiation support, follow-up, and final delivery review." },
+            { icon: "03", title: "Data Analysis", text: "Includes A/B testing logic, spreadsheet review, pivot-table style comparison, and iteration support." },
+            { icon: "04", title: "Editing & Visual Design", text: "Includes CapCut, Photoshop, Midjourney, and Seedance for content adaptation and visual support." }
+          ],
+          soft: [
+            { icon: "A", title: "Multi-task Management", text: "At the same time responsible for content creative work and KOL work across home, electronics, office, and other categories." },
+            { icon: "B", title: "Cross-team Collaboration", text: "Coordinates with content, creator, and marketing stakeholders to keep execution aligned and efficient." },
+            { icon: "C", title: "Execution Discipline", text: "Keeps briefs, revisions, and delivery timing under control in fast-moving content cycles." }
+          ]
+        },
+        contact: {
+          eyebrow: "Contact", title: "Contact", subtitle: "", leftTitle: "Let's Connect", leftText: "Currently exploring roles in Overseas Growth Operations and KOL Operations. If there's a good fit, I'd love to connect.",
+          emailLabel: "Email", emailValue: "15155372936@163.com", phoneLabel: "Phone / WeChat", phoneValue: "15155372936",
+          formTitle: "Send a Message", name: "Name", email: "Email", subject: "Subject", message: "Message",
+          namePlaceholder: "Your name", emailPlaceholder: "your@email.com", subjectPlaceholder: "Job opportunity / collaboration", messagePlaceholder: "Tell me about your project or role...", submit: "Send Message",
+          note: "This is a demo form. In production, it can be connected to email or backend services."
+        },
+        footerQuote: ["First do it,", "then do it right,", "then do it better."], footerChips: ["AI Content Tools", "Short Video Trends", "Data Analytics", "Creative Strategy"]
+      },
+      zh: {
+        brandTitle: "张贵徽", brandSubtitle: "内容创意策划 + KOL运营", langButton: "EN",
+        nav: { home: "首页", education: "教育经历", experience: "工作经历", cases: "爆款案例", skills: "专业技能", contact: "联系我" },
+        home: {
+          eyebrow: "", title1: "张贵徽", title2: "", role: "海外增长运营",
+          description: "聚焦内容创意策划、达人合作推进与项目执行，覆盖家居、电子、办公等多个品类。擅长在内容产出、KOL协同、项目跟进和效果复盘之间保持高效平衡，兼顾创意表达与业务转化。",
+          stats: [{ value: "跨市场", label: "美国、荷兰、比利时" }, { value: "多渠道", label: "Google、Facebook、TikTok、Instagram、YouTube" }, { value: "多品类", label: "家居、电子、办公等" }],
+          strengthsTitle: "核心能力",
+          strengths: [
+            { title: "创意策划", text: "围绕产品卖点、使用场景和用户痛点，输出更贴近平台表达的短视频内容方向。" },
+            { title: "KOL协同", text: "负责达人筛选、沟通、brief 对齐、反馈跟进、交付推进与结果复盘。" },
+            { title: "数据驱动", text: "结合 A/B 测试思路和数据对比结果，对内容方向进行持续优化。" }
+          ],
+          download: "下载完整简历"
+        },
+        education: {
+          eyebrow: "教育经历", title: "教育经历", subtitle: "",
+          items: [
+            { period: "2021.09 - 2023.06", location: "北京，中国", school: "中国传媒大学", degree: "硕士学位 - 新闻与传播", description: "聚焦新媒体研究、视听表达与传播理论，强化内容表达与项目参与能力。", bullets: ["系统学习传播前沿与媒介发展相关内容", "参与传播类公益项目，积累内容协同经验", "具备较强的写作、研究与表达能力"] },
+            { period: "2016.09 - 2020.06", location: "武汉，中国", school: "中南财经政法大学", degree: "学士学位 - 商务英语", description: "建立商务沟通、跨文化理解与双语执行基础，为国际内容与达人合作提供支持。", bullets: ["完成国际贸易、市场营销、商务沟通等课程学习", "强化中英文沟通与结构化表达能力", "为海外内容协同与项目执行打下基础"] }
+          ]
+        },
+        experience: {
+          eyebrow: "工作经历", title: "工作经历", subtitle: "", cardsTitle: "关键成果", summaryTitle: "项目概述",
+          items: [{
+            period: "2023.07 - 2025.07", location: "中国", company: "TEMU", role: "内容创意策划 + KOL运营",
+            description: "",
+            summary: "先后负责美国、荷兰等市场的增长工作，核心聚焦内容创意与KOL运营，覆盖Google/Facebook/TikTok/Instagram/YouTube等渠道",
+            scope: [
+              { label: "市场", value: "美国、荷兰、比利时" },
+              { label: "渠道", value: "Google、Facebook、TikTok、Instagram、YouTube" },
+              { label: "品类", value: "家居、电子、办公等" }
+            ],
+            metrics: [
+              { value: "50% / 65%→87%", title: "UGC生产流程优化", text: "整体效率提升约 50%，素材通过率从 65% 提升至 87%" },
+              { value: "60%+ / 29%", title: "A/B测试", text: "Facebook 图片 A/B 测试，测试组点击率提升 60%+，转化率提升约 29%" },
+              { value: "12% / 15%", title: "达人分层管理", text: "降低合作成本 12%，缩短合作周期 15%" },
+              { value: "110%+ / 70%+", title: "真人抠像+产品/活动讲解", text: "推动视频点击率提升 110%+，完播率提升 70%+" }
+            ],
+            methods: ["UGC生产流程优化", "A/B测试", "达人分层管理", "真人抠像+产品/活动讲解"]
+          }]
+        },
+        cases: {
+          eyebrow: "爆款案例", title: "爆款案例", subtitle: "", open: "查看案例", note: "互动数据来自你提供的视频截图。", labels: { likes: "点赞", comments: "评论", saves: "收藏", date: "日期" },
+          items: [
+            { platform: "TikTok", theme: "theme-printer", type: "卖点钩子型", title: "无线便携打印机", text: "通过“多场景使用+真人口播”强化产品卖点，激发用户购买欲望。", coverPath: "./assets/covers/打印机.png", metrics: [{ label: "点赞", value: "283.8K" }, { label: "评论", value: "2,399" }, { label: "收藏", value: "51.8K" }], url: "https://www.tiktok.com/@temu_trendyfinds/video/7362762563538390318?is_from_webapp=1&sender_device=pc" },
+            { platform: "TikTok", theme: "theme-keyboard", type: "视觉钩子型", title: "折叠键盘", text: "通过“卡点剪辑+多用途展示”突出产品多功能、可折叠的核心卖点，差异化满足用户需求。", coverPath: "./assets/covers/折叠键盘.png", metrics: [{ label: "点赞", value: "297.9K" }, { label: "评论", value: "1,818" }, { label: "收藏", value: "49.9K" }], url: "https://www.tiktok.com/@temu_trendyfinds/video/7372175654302780718?is_from_webapp=1&sender_device=pc" },
+            { platform: "TikTok", theme: "theme-bottle", type: "价格钩子型", title: "三丽鸥水杯零元购活动", text: "通过“Meme元素+0元购”增加趣味性和吸引力，抢占用户注意力。", coverPath: "./assets/covers/水杯.png", metrics: [{ label: "点赞", value: "365.9K" }, { label: "评论", value: "3,327" }, { label: "收藏", value: "38.9K" }], url: "https://www.tiktok.com/@temu_trendyfinds/video/7337523800109616426?is_from_webapp=1&sender_device=pc" },
+            { platform: "TikTok", theme: "theme-netherlands", type: "kol绿幕视频", title: "真人讲解零元购活动形式", text: "通过“真人抠像+活动讲解”形式增强用户信任感和信息清晰度。", coverPath: "./assets/covers/真人讲解.png", metrics: [{ label: "点赞", value: "2648" }, { label: "评论", value: "164" }, { label: "收藏", value: "658" }], url: "https://www.tiktok.com/@venorarebolledo/video/7566614091951901984?is_from_webapp=1&sender_device=pc" },
+            { platform: "Instagram", theme: "theme-chair", type: "生活方式 Reel", title: "人体工学椅场景内容", text: "用居家休闲氛围和舒适感场景去承接产品卖点，激发用户购买欲望。", coverPath: "./assets/covers/人体工学椅子.png", metrics: [{ label: "点赞", value: "2.2万" }, { label: "评论", value: "208" }, { label: "日期", value: "2024-05-28" }], url: "https://www.instagram.com/reel/C7e50cFtIQ7/?utm_source=ig_web_copy_link" },
+            { platform: "Instagram", theme: "theme-beanbag", type: "产品氛围 Reel", title: "豆袋椅视觉内容", text: "用定格出场方式吸引观众兴趣，视频突出产品材质细节，打造舒适家居氛围感。", coverPath: "./assets/covers/大豆椅.png", metrics: [{ label: "点赞", value: "1,935" }, { label: "评论", value: "15" }, { label: "日期", value: "2024-06-27" }], url: "https://www.instagram.com/reel/C8uuc9eKuZX/?utm_source=ig_web_copy_link" }
+          ]
+        },
+        skills: {
+          eyebrow: "专业技能", title: "专业技能", subtitle: "", mainTitle: "专业技能", softTitle: "软技能",
+          main: [
+            { icon: "01", title: "内容策划", text: "围绕类目目标、产品卖点和平台特性输出可执行的内容方向。" },
+            { icon: "02", title: "KOL全流程管理", text: "覆盖达人筛选、沟通、brief 对接、合作推进、交付跟进与复盘。" },
+            { icon: "03", title: "数据分析", text: "包含 A/B 测试思路、数据透视表对比与内容优化支持。" },
+            { icon: "04", title: "剪辑平面设计", text: "包含 CapCut、Photoshop、Midjourney、Seedance 等工具的内容支持能力。" }
+          ],
+          soft: [
+            { icon: "A", title: "多任务管理", text: "同时负责内容创意和kol工作，负责家居、电子、办公等多个品类。" },
+            { icon: "B", title: "跨团队协作", text: "可在内容、达人和营销相关协作中保持信息对齐与执行推进。" },
+            { icon: "C", title: "执行稳定性", text: "在节奏较快的内容项目中保持反馈、修改与交付的清晰度。" }
+          ]
+        },
+        contact: {
+          eyebrow: "联系我", title: "联系我", subtitle: "", leftTitle: "欢迎联系", leftText: "目前正在寻找海外增长运营、KOL运营相关岗位机会，如有合适机会，欢迎联系交流。",
+          emailLabel: "邮箱", emailValue: "15155372936@163.com", phoneLabel: "电话（微信同号）", phoneValue: "15155372936",
+          formTitle: "发送消息", name: "姓名", email: "邮箱", subject: "主题", message: "消息",
+          namePlaceholder: "你的姓名", emailPlaceholder: "your@email.com", subjectPlaceholder: "关于职位 / 合作", messagePlaceholder: "请简单说明你的需求...", submit: "发送消息",
+          note: "这是演示表单，正式使用时可接入邮箱服务或后端。"
+        },
+        footerQuote: ["First do it,", "then do it right,", "then do it better."], footerChips: ["AI Content Tools", "Short Video Trends", "Data Analytics", "Creative Strategy"]
+      }
+    };
+
+    const state = { lang: "en", menuOpen: false };
+    const sections = ["home", "education", "experience", "cases", "skills", "contact"];
+    const app = document.getElementById("app");
+    const desktopNav = document.getElementById("desktopNav");
+    const mobileNav = document.getElementById("mobileNav");
+    const langToggle = document.getElementById("langToggle");
+    const menuToggle = document.getElementById("menuToggle");
+
+    function t(path) {
+      return path.split(".").reduce((acc, key) => acc?.[key], content[state.lang]);
+    }
+
+    function navMarkup() {
+      const labels = t("nav");
+      return sections.map(id => `<a class="nav-link" href="#${id}" data-target="${id}">${labels[id]}</a>`).join("");
+    }
+
+    function heroMarkup() {
+      const home = t("home");
+      const titleSecond = home.title2 ? `<span>${home.title2}</span>` : "";
+      return `
+        <section class="hero" id="home">
+          <div class="container hero-grid">
+            <div class="hero-copy glass reveal">
+              <h1>${home.title1}${titleSecond}</h1>
+              <div class="hero-role">${home.role}</div>
+              <p>${home.description}</p>
+              <div class="hero-actions"><a class="primary-btn" href="${resumeUrl}" download>${home.download}</a></div>
+              <div class="hero-stats">${home.stats.map(item => `<div class="stat-card"><strong>${item.value}</strong><span>${item.label}</span></div>`).join("")}</div>
+            </div>
+            <div class="hero-summary reveal">
+              <div class="summary-grid">
+                ${home.strengths.map(item => `<div class="summary-panel glass"><h3>${item.title}</h3><p>${item.text}</p></div>`).join("")}
+              </div>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function educationMarkup() {
+      const education = t("education");
+      return `
+        <section class="section" id="education">
+          <div class="container">
+            <div class="section-head reveal"><span class="eyebrow">${education.eyebrow}</span><h2>${education.title}</h2><p>${education.subtitle}</p></div>
+            <div class="timeline">${education.items.map(item => `
+              <div class="timeline-item reveal">
+                <article class="timeline-card glass">
+                  <div class="timeline-head"><div class="timeline-meta"><span>${item.period}</span><span>${item.location}</span></div><h3>${item.school}</h3><div class="timeline-role">${item.degree}</div></div>
+                  <div class="timeline-body"><p>${item.description}</p><ul class="bullet-list" style="margin-top:18px;">${item.bullets.map(bullet => `<li>${bullet}</li>`).join("")}</ul></div>
+                </article>
+              </div>`).join("")}
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function experienceMarkup() {
+      const experience = t("experience");
+      return `
+        <section class="section" id="experience">
+          <div class="container">
+            <div class="section-head reveal"><span class="eyebrow">${experience.eyebrow}</span><h2>${experience.title}</h2><p>${experience.subtitle}</p></div>
+            <div class="timeline">${experience.items.map(item => `
+              <div class="timeline-item reveal">
+                <article class="timeline-card glass">
+                  <div class="timeline-head"><div class="timeline-meta"><span>${item.period}</span><span>${item.location}</span></div><h3>${item.company}</h3><div class="timeline-role">${item.role}</div></div>
+                  <div class="timeline-body"><div class="scope-grid">${item.scope.map(scope => `<div class="scope-card"><label>${scope.label}</label><strong>${scope.value}</strong></div>`).join("")}</div><div class="timeline-columns"><div class="narrative-panel"><h4>${experience.summaryTitle}</h4><p>${item.summary}</p><div class="method-chips">${item.methods.map(method => `<span>${method}</span>`).join("")}</div></div><div class="results-grid">${item.metrics.map(metric => `<div class="data-card"><strong>${metric.value}</strong><h4>${metric.title}</h4><p>${metric.text}</p></div>`).join("")}</div></div></div>
+                </article>
+              </div>`).join("")}
+            </div>
+          </div>
+        </section>`;
+    }
+    function casesMarkup() {
+      const cases = t("cases");
+      return `
+        <section class="section" id="cases">
+          <div class="container">
+            <div class="section-head reveal"><span class="eyebrow">${cases.eyebrow}</span><h2>${cases.title}</h2><p>${cases.subtitle}</p></div>
+            <div class="cases-grid">${cases.items.map((item, index) => `
+              <article class="case-card glass reveal">
+                <div class="case-visual"><div class="case-cover ${item.theme}"><img src="${item.coverPath}" alt="${item.title}" /></div></div>
+                <div class="case-content">
+                  <div>
+                    <div class="case-top"><span class="case-platform">${item.platform}</span></div>
+                    <i class="case-type">${item.type}</i>
+                    <h3 style="margin-top:14px;">${item.title}</h3><p>${item.text}</p>
+                    <div class="case-metrics">
+                      ${item.metrics.map(metric => `<div class="case-metric"><label>${metric.label}</label><strong>${metric.value}</strong></div>`).join("")}
+                    </div>
+                  </div>
+                  <div>
+                    <a class="case-link" href="${item.url}" target="_blank" rel="noopener noreferrer">${cases.open} →</a>
+                  </div>
+                </div>
+              </article>`).join("")}
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function skillsMarkup() {
+      const skills = t("skills");
+      return `
+        <section class="section" id="skills">
+          <div class="container">
+            <div class="section-head reveal"><span class="eyebrow">${skills.eyebrow}</span><h2>${skills.title}</h2><p>${skills.subtitle}</p></div>
+            <div class="skills-layout">
+              <article class="skill-box glass reveal"><h3>${skills.mainTitle}</h3><ul class="skill-list-simple">${skills.main.map(item => `<li><span class="skill-icon">${item.icon}</span><span><strong>${item.title}</strong><span>${item.text}</span></span></li>`).join("")}</ul></article>
+              <article class="soft-box glass reveal"><h3>${skills.softTitle}</h3><ul class="soft-list-simple">${skills.soft.map(item => `<li><span class="soft-icon">${item.icon}</span><span><strong>${item.title}</strong><span>${item.text}</span></span></li>`).join("")}</ul></article>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function contactMarkup() {
+      const contact = t("contact");
+      return `
+        <section class="section" id="contact">
+          <div class="container">
+            <div class="section-head reveal"><span class="eyebrow">${contact.eyebrow}</span><h2>${contact.title}</h2><p>${contact.subtitle}</p></div>
+            <div class="contact-grid">
+              <article class="contact-box glass reveal contact-hero">
+                <div class="contact-split">
+                  <div class="contact-copy">
+                    <h3>${contact.leftTitle}</h3><p>${contact.leftText}</p>
+                  </div>
+                  <div class="contact-list-grid">
+                    <div class="contact-item"><span class="contact-icon">@</span><span><label>${contact.emailLabel}</label><a href="mailto:${contact.emailValue}">${contact.emailValue}</a></span></div>
+                    <div class="contact-item"><span class="contact-icon">✆</span><span><label>${contact.phoneLabel}</label><strong>${contact.phoneValue}</strong></span></div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function render() {
+      const current = content[state.lang];
+      document.documentElement.lang = state.lang === "en" ? "en" : "zh-CN";
+      document.title = state.lang === "en" ? "Guihui Zhang | Portfolio" : "张贵徽 | 个人网站";
+      document.getElementById("brandTitle").textContent = current.brandTitle;
+      document.getElementById("footerContent").innerHTML = `<div class="footer-block"><h3 class="footer-quote">${current.footerQuote.map((line, i) => `<span class="q q${i + 1}">${line}</span>`).join("")}</h3><div class="footer-chips">${current.footerChips.map(chip => `<span class="footer-chip">${chip}</span>`).join("")}</div></div>`;
+      langToggle.textContent = current.langButton;
+      desktopNav.innerHTML = navMarkup();
+      mobileNav.innerHTML = navMarkup();
+      app.innerHTML = [heroMarkup(), educationMarkup(), experienceMarkup(), casesMarkup(), skillsMarkup(), contactMarkup()].join("");
+      bindInteractive();
+      runReveal();
+      syncActiveNav();
+    }
+
+    function bindInteractive() {
+      document.querySelectorAll("#desktopNav a, #mobileNav a").forEach(link => {
+        link.onclick = () => {
+          state.menuOpen = false;
+          mobileNav.classList.remove("open");
+          menuToggle.textContent = "☰";
+        };
+      });
+    }
+
+    function runReveal() {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add("visible");
+        });
+      }, { threshold: 0.16 });
+      document.querySelectorAll(".reveal").forEach(node => observer.observe(node));
+    }
+
+    function syncActiveNav() {
+      const links = document.querySelectorAll(".nav-link");
+      const onScroll = () => {
+        const y = window.scrollY + 150;
+        let current = "home";
+        sections.forEach(id => {
+          const section = document.getElementById(id);
+          if (section && section.offsetTop <= y) current = id;
+        });
+        links.forEach(link => link.classList.toggle("active", link.dataset.target === current));
+      };
+      onScroll();
+      window.addEventListener("scroll", onScroll);
+    }
+
+    langToggle.onclick = () => {
+      state.lang = state.lang === "en" ? "zh" : "en";
+      render();
+    };
+
+    menuToggle.onclick = () => {
+      state.menuOpen = !state.menuOpen;
+      mobileNav.classList.toggle("open", state.menuOpen);
+      menuToggle.textContent = state.menuOpen ? "✕" : "☰";
+    };
+
+    render();
+  </script>
+</body>
+</html>
